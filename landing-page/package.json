@@ -13,7 +13,7 @@
     "lint:fix": "eslint . --ext .js,.svelte --fix"
   },
   "devDependencies": {
-    "@sveltejs/vite-plugin-svelte": "7.3.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.2",
     "@testing-library/svelte": "5.4.2",
     "@vitest/ui": "5.1.1",
     "eslint": "10.15.0",
