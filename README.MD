@@ -36,14 +36,16 @@ You can run **Daily Learner** yourself in just a few steps:
    - Go to [api.slack.com/apps](https://api.slack.com/apps).
    - Use the **manifest.json** provided in this repo.
 
-2. **Fork this repository**
+2. **Set up secrets**
+   - Store the app's secrets in Doppler, then give the container `DOPPLER_TOKEN`, `DOPPLER_PROJECT` and `DOPPLER_CONFIG`.
 
-3. **Set up secrets**
-   - Configure your secrets (SSH keys, tokens, environment variables) in your fork’s GitHub Actions settings.
+3. **Run the image**
+   - Every push to `main` that passes the checks publishes `ghcr.io/fleblond07/slack-bot-daily-summary`, tagged `latest` and `sha-<commit>`.
+   - Mount a volume on `/data`, writable by uid 10001: the SQLite databases live there (`DATA_DIR`).
+   - `docker compose up --build` runs it locally from source with your `.env`.
 
-4. **Deploy with your domain**
-   - Point your Slack app’s request URLs to your deployed app (your domain).
-   - Restart the app, and you’re ready to go!
+4. **Expose it with your domain**
+   - Point your Slack app’s request URLs to the running app (your domain).
 
 ---
 

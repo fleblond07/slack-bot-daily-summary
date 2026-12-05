@@ -1,0 +1,12 @@
+.git
+.github
+.env
+.env.*
+.venv
+.pytest_cache
+.coverage
+coverage.xml
+data
+*.db
+tests
+landing-page
