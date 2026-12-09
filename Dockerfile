@@ -1,13 +1,28 @@
-FROM python:3.14-slim
+FROM python:3.14.0-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_LINK_MODE=copy \
+    DATA_DIR=/data
 
 WORKDIR /app
 
-RUN pip install uv
+RUN pip install --no-cache-dir uv
 
 COPY pyproject.toml uv.lock ./
 
-RUN uv sync
+RUN uv sync --frozen --no-cache
 
-COPY . .
+COPY endpoint.py ./
+COPY src ./src
 
-CMD ["uv", "run", "uvicorn", "endpoint:app", "--host", "0.0.0.0", "--port", "8000"]
+RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin daily-learner \
+    && mkdir -p /data \
+    && chown daily-learner:daily-learner /data
+
+USER daily-learner
+
+EXPOSE 8000
+
+CMD ["/app/.venv/bin/uvicorn", "endpoint:app", "--host", "0.0.0.0", "--port", "8000"]
