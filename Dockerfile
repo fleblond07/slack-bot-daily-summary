@@ -1,8 +1,8 @@
-FROM python:3.14-slim
+FROM python:3.14.0-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1 \
-    UV_PYTHON_INSTALL_DIR=/opt/uv-python \
+    UV_PYTHON_DOWNLOADS=never \
     UV_LINK_MODE=copy \
     DATA_DIR=/data
 
