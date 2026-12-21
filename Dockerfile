@@ -8,11 +8,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 WORKDIR /app
 
-RUN pip install --no-cache-dir uv
+RUN pip install --no-cache-dir uv==0.14.0
 
 COPY pyproject.toml uv.lock ./
 
-RUN uv sync --frozen --no-cache
+RUN uv sync --locked --no-cache
 
 COPY endpoint.py ./
 COPY src ./src
