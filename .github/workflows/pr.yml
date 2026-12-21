@@ -6,3 +6,17 @@ on:
 jobs:
   common-jobs:
     uses: ./.github/workflows/common.yml
+
+  container:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - name: Verify SQLite initialization as the runtime user
+        run: |
+          docker build -t daily-learner:test .
+          docker run --rm --network none --read-only --tmpfs /tmp --tmpfs /data:uid=10001,gid=10001 daily-learner:test \
+            /app/.venv/bin/python -c 'import src.db_helper; from pathlib import Path; assert all(Path("/data", name).stat().st_size for name in ("books.db", "jobs.db"))'

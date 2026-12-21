@@ -7,7 +7,4 @@ services:
     env_file:
       - .env
     volumes:
-      - data:/data
-
-volumes:
-  data:
+      - ./data:/data
